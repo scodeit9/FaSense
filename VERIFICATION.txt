@@ -1,0 +1,50 @@
+FACADELAB SOURCE VERIFICATION
+=============================
+
+Reference used
+--------------
+The uploaded original source: Pasted text(7).txt
+An untouched copy is included as original_source.html.
+
+Structural comparison
+---------------------
+- The central app.js was rebuilt from the original inline script.
+- Everything before and after the original renderWorkspace() function is
+  byte-identical to the supplied source script.
+- The only intended central-script change is replacing the inline workspace
+  switch with a dispatcher to window.FacadePages[workspace].
+- The original shared helpers comparisonRows() and brief() are preserved.
+- All nine registered page modules are loaded by index.html before app.js.
+- The application stylesheet contains only the original two live-app style
+  blocks. The third style block belongs to the generated/printable report
+  template and remains in app.js, where it is used when exporting that report.
+
+Static checks
+-------------
+- node --check passed for app.js and all nine page modules.
+- Every page script referenced by index.html exists in the package.
+- Every page module registers the workspace name used by the app router.
+
+Browser smoke tests
+-------------------
+Using Chromium with the original source and the modular project loaded in the
+same browser environment:
+
+- Initial home screen loaded without JavaScript errors.
+- New-construction flow: all nine workspaces rendered; their app DOM was
+  identical between original and modular versions.
+- Retrofit flow: bundled Bishopsgate example photo loaded; all nine workspaces
+  rendered without JavaScript errors. DOM matched after normalizing the
+  runtime-generated retrofit-layer identifiers (timestamp/random suffixes).
+- Communication scenario selection and JSON export completed.
+- Printable report HTML, performance evidence JSON, and legacy project brief
+  exports completed.
+- Project JSON save and reopen completed; the project name was restored.
+- Saliency run action executed without a JavaScript page error.
+
+Scope / limitation
+------------------
+These checks confirm the source split and the tested flows. They are not a
+formal validation of every browser, device, graphics driver, accessibility
+scenario, external image format, or every possible user input. WebGL and
+camera/file-picker behavior can vary with the user's browser and permissions.
